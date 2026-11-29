@@ -34,13 +34,13 @@
 	},
 	"private": true,
 	"scripts": {
-		"build": "tsc -b && vite build",
+		"build": "node --check worker.js && node --check game-public/play.js && node --check game-public/scene.js",
 		"cf-typegen": "wrangler types",
-		"check": "tsc && vite build && wrangler deploy --dry-run",
+		"check": "npm run build && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
-		"dev": "vite",
+		"dev": "wrangler dev",
 		"lint": "eslint .",
-		"preview": "npm run build && vite preview"
+		"preview": "wrangler dev"
 	},
 	"type": "module"
 }

@@ -1,0 +1,29 @@
+:root { color-scheme: light; color: #211d29; background: #f3eef5; font: 17px/1.5 system-ui, sans-serif; --accent: #337d77; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .85rem max(1rem, calc((100vw - 66rem) / 2)); border-bottom: 1px solid #d5cbd9; }
+a { color: inherit; }
+main { max-width: 68rem; margin: auto; padding: clamp(.8rem, 3vw, 2rem); }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; padding: clamp(1rem, 4vw, 2.3rem); background: #fffaf7; border: 1px solid #ded3da; border-radius: 1.2rem; }
+h1 { margin: 0; font: 700 clamp(2.7rem, 8vw, 5rem)/1 Georgia, serif; letter-spacing: -.045em; }
+h2 { font-size: 1.5rem; }
+button { border: 1px solid #32283d; padding: .55rem .9rem; border-radius: .5rem; color: #251d2f; background: #ffdc82; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #68418b; outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .6; }
+canvas { display: block; width: 100%; height: auto; border-radius: .85rem; background: #e5dbea; touch-action: manipulation; }
+.rules, #play { margin-top: 1.1rem; }
+.rules { padding: .3rem 1rem 1rem; }
+.toolbar, .round { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
+.round { padding: .6rem 0; border-bottom: 1px solid #d5cbd9; }
+.round small { display: block; }
+#login { display: inline-block; margin: .5rem; }
+#message { color: #792948; }
+#play { max-width: 56rem; margin-inline: auto; }
+@media (max-width: 680px) { .hero { grid-template-columns: 1fr; } header, main { padding-inline: .75rem; } .toolbar, .round { flex-wrap: wrap; } }
+
+.brand { display: inline-flex; align-items: center; gap: .55rem; }
+.brand img { object-fit: contain; }
+.camera { display: flex; justify-content: end; gap: .5rem; margin-bottom: .6rem; }
+.camera button { background: #fffaf4; }
+#court { border: 1px solid #aba0bb; box-shadow: 0 14px 35px #30274220; }
