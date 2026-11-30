@@ -1,5 +1,5 @@
 {
-  "name": "height-lego",
+  "name": "cm-legos",
   "main": "worker.js",
   "compatibility_date": "2026-11-28",
   "workers_dev": false,
@@ -27,9 +27,13 @@
   },
   "migrations": [
     {
-      "tag": "v1",
-      "new_sqlite_classes": [
-        "Round"
+      "tag": "round-transfer-v1",
+      "transferred_classes": [
+        {
+          "from": "Round",
+          "from_script": "height-lego",
+          "to": "Round"
+        }
       ]
     }
   ],
