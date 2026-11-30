@@ -177,3 +177,15 @@ $('court').addEventListener('pointerup',async event=>{
 });
 window.addEventListener('pagehide',()=>{if(mode==='live'&&!state?.result)navigator.sendBeacon('/api/leave?round='+active,new Blob(['{}'],{type:'application/json'}));});
 void rounds();setInterval(()=>{if(!mode&&!ending)void rounds();},5000);
+
+async function loadAccount(){
+ try{
+  const response=await fetch('/api/session',{cache:'no-store'});
+  if(!response.ok)throw new Error('Balagan sign-in could not be checked.');
+  const {username}=await response.json();
+  $('login').hidden=Boolean(username);
+  $('account').textContent=username?'Signed in as '+username:'';
+ }catch(error){$('login').hidden=false;$('account').textContent=error.message;}
+}
+void loadAccount();
+window.addEventListener('pageshow',event=>{if(event.persisted)void loadAccount();});

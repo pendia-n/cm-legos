@@ -8,6 +8,10 @@ export default {
   const url=new URL(req.url),path=url.pathname, game=env.GAME;
   if(path.startsWith('/auth/'))return await gameAuth(req,env,game)??json({},404);
   if(path==='/rules.js')return new Response('export const game = '+JSON.stringify(game),{headers:{'Content-Type':'text/javascript'}});
+  if(path==='/api/session'&&req.method==='GET'){
+   const user=await gameUser(req,env,game).catch(()=>null);
+   return json({username:user?.username??null});
+  }
   if(path==='/api/rounds'){const now=Date.now();return json({now,rounds:daily(game,now),tomorrow:daily(game,now+86400000)[0].opens});}
   if(!path.startsWith('/api/'))return env.ASSETS.fetch(req);
   const operation=path.slice(5);

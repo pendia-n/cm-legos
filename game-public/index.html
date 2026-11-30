@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Balagan</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/icon.svg"></head>
 <body><header><a href="https://balagan.live/#games">← Balagan games</a><strong class="brand"><img src="/icon.svg" width="33" height="33" alt=""><span id="brand"></span></strong></header>
-<main><section id="lobby"><div class="hero"><div><h1 id="name"></h1><p id="about"></p><button id="demo">Play free demo</button> <a id="login" href="/auth/start">Sign in with Balagan</a></div><canvas id="cover" width="600" height="370" aria-label="Game illustration"></canvas></div>
+<main><section id="lobby"><div class="hero"><div><h1 id="name"></h1><p id="about"></p><button id="demo">Play free demo</button> <a id="login" href="/auth/start" hidden>Sign in with Balagan</a><span id="account" role="status">Checking Balagan sign-in…</span></div><canvas id="cover" width="600" height="370" aria-label="Game illustration"></canvas></div>
 <section class="rules"><h2>Live rounds</h2><p id="rules"></p><p id="tip"></p><div id="rounds"></div></section></section>
 <section id="play" hidden><div class="toolbar"><strong id="mode"></strong><span id="clock"></span><button id="leave">Leave</button></div><div id="camera" class="camera" hidden><button id="zoom-out" type="button">Zoom out −</button><button id="find-me" type="button">Find me</button></div><canvas id="court" width="600" height="370" tabindex="0" aria-label="Play area"></canvas><p id="status" aria-live="polite"></p><button id="again" hidden>Play demo again</button></section>
-<p id="message" role="status"></p></main><script type="module" src="/play.js"></script></body></html>
+<p id="message" role="status"></p></main><script type="module" src="/play.js?v=session"></script></body></html>
