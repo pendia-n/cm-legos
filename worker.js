@@ -13,6 +13,13 @@ export default {
    return json({username:user?.username??null});
   }
   if(path==='/api/rounds'){const now=Date.now();return json({now,rounds:daily(game,now),tomorrow:daily(game,now+86400000)[0].opens});}
+  if(path==='/api/round-ended'&&req.method==='GET'){
+   const id=url.searchParams.get('round'),now=Date.now();
+   const round=[...daily(game,now),...daily(game,now-86400000)].find(item=>item.id===id);
+   if(!round)return json({error:'Unknown round.'},404);
+   const stub=env.ROOMS.get(env.ROOMS.idFromName(id));
+   return stub.fetch('https://internal/ended',{method:'POST',body:JSON.stringify({round})});
+  }
   if(!path.startsWith('/api/'))return env.ASSETS.fetch(req);
   const operation=path.slice(5);
   if(!['state','join','leave','move'].includes(operation))return json({},404);
@@ -115,7 +122,9 @@ export class Round extends DurableObject {
  }
  async fetch(req){
   const operation=new URL(req.url).pathname.slice(1);
-  const {user,round,body}=await req.json(), now=Date.now(), cfg=games[this.game];
+  const payload=await req.json(), now=Date.now();
+  if(operation==='ended')return json({ended:Boolean(this.read('result'))||now>=payload.round.closes});
+  const {user,round,body}=payload, cfg=games[this.game];
   let settings=this.read('settings');
   if(!settings){
    settings=this.pair?{same:integer(0,1),other:integer(3,6)}:{target:integer(cfg.min,cfg.max)};
