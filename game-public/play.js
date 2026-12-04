@@ -25,7 +25,7 @@ const sample=Array.from({length:12},(_,i)=>({id:'cover'+i,x:110+i%4*125,y:65+Mat
 const sampleView={players:sample,count:sample.length};
 if(!pair)sampleView.players=sample.slice(0,game==='height-lego'?13:10).map(p=>({...p,name:''}));
 render($('cover'),sampleView,game);
-$('camera').hidden=!pair;
+$('camera').hidden=false;
 new ResizeObserver(()=>render($('cover'),sampleView,game)).observe($('cover'));
 function animate(){
  if(mode&&state){
@@ -72,10 +72,10 @@ function draw(){
  if(mode==='demo'&&!result)$('status').textContent+=' '+demoTotal+' / '+target+' '+config.unit+'.';
  $('again').hidden=!(mode==='demo'&&result);
 }
-const bot=(id)=>{const p={id,name:id==='you'?'You':'Bot '+id,x:integer(80,490),y:integer(60,295),value:value(game)};p.tx=p.x;p.ty=p.y;return p;};
+const bot=(id)=>{const p={id,name:id==='you'?'You':'Bot '+id,x:integer(80,490),y:integer(60,295),value:value(game),number:id==='you'?1:Date.now()};p.tx=p.x;p.ty=p.y;return p;};
 function demo(){
  clearInterval(timer);figures.clear();camera={zoom:1,follow:false};generation++;mode='demo';active=null;ending=false;started=Date.now();nextBot=started+550;
- target=2460;
+ target=6000;
  state={closes:started+55000,players:[bot('you')],mine:{id:'you'},remaining:pair?6:0,count:1};
  let nextMatch=started+2300;
  if(pair){

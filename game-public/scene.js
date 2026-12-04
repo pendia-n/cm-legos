@@ -51,7 +51,7 @@ export function render(canvas,view,game,camera={zoom:1,follow:false}){
  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
  const ctx=canvas.getContext('2d');ctx.setTransform(width/W,0,0,height/H,0,0);
  const players=view.players??[];
- return game==='pair-us'?court(ctx,players,view,camera):stack(ctx,players,view,game);
+ return game==='pair-us'?court(ctx,players,view,camera):stack(ctx,players,view,game,camera);
 }
 function court(ctx,players,view,camera){
  const f=view.field??arena(view.count??players.length);
@@ -100,7 +100,7 @@ function court(ctx,players,view,camera){
   return {x:(u-f.width/2)/(.69+.29*worldY/f.height)+f.width/2,y:worldY};
  };
 }
-function stack(ctx,players,view,game){
+function stack(ctx,players,view,game,camera){
  const height=game==='height-lego';
  const bg=ctx.createLinearGradient(0,0,0,H);
  bg.addColorStop(0,height?'#353257':'#372d42');bg.addColorStop(1,height?'#9d7eaa':'#b48071');
@@ -112,7 +112,8 @@ function stack(ctx,players,view,game){
  oval(ctx,304,340,193,23,'#2d213d50');
  box(ctx,x,318,w,18,27,height?'#e2b987':'#e3ad80',height?'#966e72':'#a6695e','#614653');
  box(ctx,x+17,315,w-34,4,16,height?'#f2cf9c':'#f3c69b','#c18d7c','#8c5a57');
- const visible=players.slice(-15);
+ const local=players.find(p=>p.id===view.mine?.id);
+ const visible=height?(camera.follow&&local?[local]:[...players].sort((a,b)=>(a.number??0)-(b.number??0)).slice(-10)):players.slice(-15);
  const towerStep=Math.min(34,247/Math.max(1,visible.length-1));
  const elapsed=Math.max(0,performance.now()-(view.departedAt??-1000));
  const drop=elapsed<310?24*(1-elapsed/310)**2:0;
@@ -128,7 +129,7 @@ function stack(ctx,players,view,game){
    avatar(ctx,{...p,name:''},300+(n-(width-1)/2)*56,312-row*46-drop,42,p.id===view.mine?.id);
   }
  });
- const hidden=Math.max(0,(view.count??visible.length)-15);
+ const hidden=Math.max(0,(view.count??visible.length)-(height?10:15));
  if(hidden){
   ctx.fillStyle='#fff0dd';ctx.font='600 15px system-ui';
   ctx.fillText(hidden.toLocaleString()+' below the visible stack',20,34);

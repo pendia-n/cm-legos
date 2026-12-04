@@ -193,9 +193,9 @@ export class Round extends DurableObject {
   const count=this.db.exec('SELECT count(*) n FROM players').one().n;
   const extract=row=>{const x=JSON.parse(row.data);return {id:x.id,name:x.name,x:x.x,y:x.y,partner:x.partner,number:x.number};};
   const players=this.pair?this.db.exec('SELECT data FROM players ORDER BY number LIMIT 200').toArray().map(extract):
-   this.db.exec('SELECT data FROM players ORDER BY number DESC LIMIT 15').toArray().reverse().map(extract);
+   this.db.exec('SELECT data FROM players ORDER BY number DESC LIMIT 10').toArray().reverse().map(extract);
   const mine=p?{id:p.id,partner:p.partner}:null;
-  if(mine&&this.pair){
+  if(mine){
    const extra=[p,p.partner?this.person(p.partner):null];
    for(const player of extra)if(player&&!players.some(x=>x.id===player.id))players.push(extract({data:JSON.stringify(player)}));
   }
