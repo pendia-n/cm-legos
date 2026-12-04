@@ -75,12 +75,26 @@ const bot=(id)=>{const p={id,name:id==='you'?'You':'Bot '+id,x:integer(80,490),y
 function demo(){
  clearInterval(timer);figures.clear();camera={zoom:1,follow:false};generation++;mode='demo';active=null;ending=false;started=Date.now();nextBot=started+550;
  target=game==='weight-crack'?430:880;
- state={closes:started+55000,players:[bot('you')],mine:{id:'you'},remaining:pair?6:0,count:1};
+ state={closes:started+55000,players:[bot('you'),...Array.from({length:122},(_,i)=>bot(String(i+1)))],mine:{id:'you'},remaining:pair?6:0,count:123};
  let nextMatch=started+2300;
+ if(pair){
+  state.field=arena(state.count);
+  for(const p of state.players){
+   p.x=p.tx=integer(45,state.field.width-45);
+   p.y=p.ty=integer(45,state.field.height-45);
+  }
+ }
  demoTotal=state.players[0].value;show();$('mode').textContent='Free demo';draw();
  timer=setInterval(()=>{
   if(state.result)return;
   const now=Date.now();
+  if(!pair&&now>=nextBot&&state.count>110){
+   state.previousCount=state.count;
+   state.players.pop();
+   state.count--;
+   state.departedAt=performance.now();
+   nextBot=now+900;
+  }
   if(now>=nextBot&&state.players.length<24){
    const p=bot(String(state.players.length));
    state.count++;
@@ -105,7 +119,7 @@ function demo(){
     step(p,9);
    }
   }
-  const won=pair?state.remaining===0:demoTotal>=target;
+  const won=pair?state.remaining===0:state.count<=110 || demoTotal>=target;
   if(won||now>=state.closes)state.result={won,pairs:6,elapsed:now-started,target:pair?null:target,own:pair?null:state.players[0].value};
   draw();
  },120);

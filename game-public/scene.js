@@ -114,16 +114,18 @@ function stack(ctx,players,view,game){
  box(ctx,x+17,315,w-34,4,16,height?'#f2cf9c':'#f3c69b','#c18d7c','#8c5a57');
  const visible=players.slice(-15);
  const towerStep=Math.min(34,247/Math.max(1,visible.length-1));
+ const elapsed=Math.max(0,performance.now()-(view.departedAt??-1000));
+ const drop=elapsed<310?24*(1-elapsed/310)**2:0;
  visible.forEach((p,i)=>{
   if(height){
    const lean=Math.sin(i*.68)*9;
-   const y=311-i*towerStep,mine=p.id===view.mine?.id;
+   const y=311-i*towerStep-drop,mine=p.id===view.mine?.id;
    avatar(ctx,{...p,name:''},300+lean,y,Math.min(41,towerStep*1.34),mine,true);
    if(mine){ctx.font='700 13px system-ui';ctx.fillStyle='#fff2c5';ctx.fillText('You',242,y-7);}
   }else{
    let row=0,n=i,width=Math.ceil((Math.sqrt(8*visible.length+1)-1)/2);
    while(n>=width){n-=width;row++;width--;}
-   avatar(ctx,{...p,name:''},300+(n-(width-1)/2)*56,312-row*46,42,p.id===view.mine?.id);
+   avatar(ctx,{...p,name:''},300+(n-(width-1)/2)*56,312-row*46-drop,42,p.id===view.mine?.id);
   }
  });
  const hidden=Math.max(0,(view.count??visible.length)-15);
